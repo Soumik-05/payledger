@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+out/
+.pytest_cache/
+.ruff_cache/
+recon_report.csv
+
+# Local AI assistant instructions (not part of the project)
+CLAUDE.md
+.claude/

@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: payledger-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]
+
+  # Docker DNS returns every worker replica for the service name.
+  - job_name: payledger-worker
+    dns_sd_configs:
+      - names: ["worker"]
+        type: A
+        port: 9101
