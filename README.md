@@ -68,6 +68,9 @@ Docker Desktop, with the load generator **inside** the Docker network.
 | 4 concurrent senders (realistic gateway traffic) | 223 req/s | 15.6 ms | 25.4 ms | 76.2 ms |
 | 32 concurrent senders (stress, saturated) | 133 req/s | 158 ms | 695 ms | 1,138 ms |
 
+The CI smoke test on a GitHub Actions Linux runner (Docker, 32 concurrent senders, 3,000 payments)
+measured **280.5 req/s, p50 73 ms, p95 343 ms**, with every payment and the ledger verified afterwards.
+
 How the bottleneck was found:
 
 - From Windows, every request had a constant ~50 ms floor (p50 56 ms at 4 senders).
